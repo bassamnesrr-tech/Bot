@@ -1,0 +1,16 @@
+import random
+
+from sukarisebot import Bot, Context, Location, User, command
+
+
+class Greeter(Bot):
+    async def on_user_join(self, user: User, position: Location) -> None:
+        await self.api.chat(f"Добро пожаловать, {user.username}!")
+
+    @command("roll", cooldown=(3, 60.0), description="бросить кубик")
+    async def roll(self, ctx: Context) -> None:
+        await ctx.reply(f"@{ctx.user.username} выбросил {random.randint(1, 6)}")
+
+
+if __name__ == "__main__":
+    Greeter().start("srbot_31e4ead3b44527876c401252f09928b05082d50dbb82b0029708a4970492fdc2")
